@@ -6,7 +6,7 @@ from functools import wraps
 import csv
 import io
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder=".")
 app.secret_key = "nurse-bridge-secret-key-change-this-in-production-2025"
 
 # Database path
