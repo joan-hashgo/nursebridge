@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Student Registration - Nurse Bridge CBT{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Student Registration</h2>
+    <p>Please fill in your details accurately before starting the examination.</p>
+    <form method="POST" action="{{ url_for('exam_entry') }}">
+        <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+        </div>
+        <div class="form-group">
+            <label for="matric">Matric / Index Number *</label>
+            <input type="text" id="matric" name="matric" placeholder="e.g. NB/NSG/2024/001" required>
+        </div>
+        <div class="form-group">
+            <label for="level">Level / Class</label>
+            <select id="level" name="level">
+                <option value="Year 1">Year 1</option>
+                <option value="Year 2">Year 2</option>
+                <option value="Year 3">Year 3</option>
+                <option value="Year 4">Year 4</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+        <div class="alert alert-warning">
+            <strong>Important:</strong> Once you start the examination, the timer cannot be paused. Ensure you are ready.
+        </div>
+        <button type="submit" class="btn btn-primary">Start Examination</button>
+    </form>
+    <a href="{{ url_for('index') }}" class="btn btn-outline mt-16" style="text-decoration:none;">Back</a>
+</div>
+{% endblock %}

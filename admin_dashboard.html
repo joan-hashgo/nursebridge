@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard - Nurse Bridge CBT{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="flex-between">
+        <h2>Administrator Dashboard</h2>
+        <a href="{{ url_for('admin_logout') }}" class="btn btn-outline btn-sm" style="text-decoration:none;">Logout</a>
+    </div>
+    <p>View and manage all student examination submissions. Results are stored centrally.</p>
+
+    <div class="flex-between" style="margin-bottom: 16px;">
+        <div><strong>{{ submissions|length }}</strong> submission(s) recorded</div>
+        <div>
+            <a href="{{ url_for('admin_export') }}" class="btn btn-primary btn-sm" style="text-decoration:none;">Export CSV</a>
+        </div>
+    </div>
+
+    {% if submissions %}
+    <div style="overflow-x: auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Matric</th>
+                    <th>Score</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in submissions %}
+                <tr>
+                    <td>{{ loop.index }}</td>
+                    <td>{{ s.name }}</td>
+                    <td>{{ s.matric }}</td>
+                    <td>
+                        <span class="badge {{ 'badge-success' if s.percentage >= 50 else 'badge-warning' }}">
+                            {{ s.score }}/20 ({{ s.percentage }}%)
+                        </span>
+                    </td>
+                    <td>{{ s.submitted_at[:16].replace('T', ' ') }}</td>
+                    <td>
+                        <a href="{{ url_for('admin_view', sub_id=s.id) }}" class="btn btn-outline btn-sm" style="text-decoration:none;">View</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p style="text-align:center; padding: 30px; color: var(--text-light);">No submissions yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

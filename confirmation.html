@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Examination Submitted - Nurse Bridge CBT{% endblock %}
+{% block content %}
+<div class="card" style="text-align: center; padding: 40px 20px;">
+    <div style="font-size: 4rem; margin-bottom: 16px;">✅</div>
+    <h2 style="color: var(--success); margin-bottom: 12px;">Examination Submitted Successfully</h2>
+    <p style="color: var(--text); margin-bottom: 8px;">
+        Thank you, <strong>{{ name }}</strong>.
+    </p>
+    <p style="color: var(--text-light);">
+        Your answers have been recorded successfully. Results will be released by the administrator at a later time.
+    </p>
+    <p style="margin-top: 20px; font-size: 0.9rem; color: var(--text-light);">
+        You may now close this page.
+    </p>
+    <a href="{{ url_for('index') }}" class="btn btn-outline mt-16" style="max-width: 220px; margin: 20px auto 0; text-decoration:none;">Return to Home</a>
+</div>
+{% endblock %}

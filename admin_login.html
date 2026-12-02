@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Admin Login - Nurse Bridge CBT{% endblock %}
+{% block content %}
+<div class="card">
+    <h2>Administrator Login</h2>
+    <p>Enter your credentials to access examination records.</p>
+    <form method="POST" action="{{ url_for('admin_login') }}">
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" placeholder="admin" required>
+        </div>
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter password" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Login</button>
+    </form>
+    <a href="{{ url_for('index') }}" class="btn btn-outline mt-16" style="text-decoration:none;">Back</a>
+</div>
+{% endblock %}

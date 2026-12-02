@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}View Submission - Nurse Bridge CBT{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="flex-between">
+        <h2>Examination Detail</h2>
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-outline btn-sm" style="text-decoration:none;">Back</a>
+    </div>
+
+    <div style="margin-bottom: 20px; background: var(--primary-light); padding: 16px; border-radius: 8px;">
+        <p><strong>Name:</strong> {{ sub.name }}</p>
+        <p><strong>Matric:</strong> {{ sub.matric }}</p>
+        <p><strong>Level:</strong> {{ sub.level }}</p>
+        <p><strong>Score:</strong> {{ sub.score }} / 20 ({{ sub.percentage }}%)</p>
+        <p><strong>Submitted:</strong> {{ sub.submitted_at[:19].replace('T', ' ') }}</p>
+    </div>
+
+    <h3 style="margin-bottom: 12px; color: var(--primary);">Answers Review</h3>
+
+    {% for q in questions %}
+    {% set qid = q.id|string %}
+    {% set student_ans = answers.get(qid) %}
+    {% set is_correct = student_ans == q.answer %}
+    <div style="padding: 12px 0; border-bottom: 1px dashed var(--border); font-size: 0.95rem;">
+        <strong>Q{{ q.id }}.</strong> {{ q.text }}<br>
+        <span style="color: {{ '#27ae60' if is_correct else '#c0392b' }}; font-weight: 600;">
+            Student answer:
+            {% if student_ans is not none %}
+                {{ ['A','B','C','D'][student_ans] }}. {{ q.options[student_ans] }}
+                {{ '✓' if is_correct else '✗' }}
+            {% else %}
+                <em>Not answered</em>
+            {% endif %}
+        </span>
+        {% if not is_correct %}
+        <br>
+        <span style="color: var(--text-light); font-size: 0.85rem;">
+            Correct: {{ ['A','B','C','D'][q.answer] }}. {{ q.options[q.answer] }}
+        </span>
+        {% endif %}
+    </div>
+    {% endfor %}
+
+    <form method="POST" action="{{ url_for('admin_delete', sub_id=sub.id) }}" style="margin-top: 24px;"
+          onsubmit="return confirm('Are you sure you want to delete this submission?');">
+        <button type="submit" class="btn btn-danger btn-sm">Delete this submission</button>
+    </form>
+</div>
+{% endblock %}
